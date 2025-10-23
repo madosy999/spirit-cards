@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<!-- saved from url=(0298)file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit Card - Зарплатная карта нового поколения | МТБанк</title>
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #00D4FF;
+            --accent: #7B42F6;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --panel: #0b1220;
+            --muted: #9aa4b2;
+            --glass: rgba(255,255,255,0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* AI Assistant Styles */
+        .ai-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .ai-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+        }
+     
+        .ai-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .ai-chat {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ai-chat.active {
+            display: flex;
+        }
+
+        .ai-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            line-height: 1.4;
+        }
+
+        .message.ai {
+            background: #f0f2f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: var(--gradient);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .ai-input {
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+         /* Убираем белые фоны у контейнеров карт */
+.card-preview-small {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Убираем любые фоны у карт */
+.temp-card,
+.soft-spirit,
+.dark-spirit,
+.scrypto {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Убираем белый фон у изображений карт */
+.card-image {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+}
+
+/* Но оставляем белый фон у карточек с описанием */
+.card-option {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: none;
+}
+        .ai-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .ai-input button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            background: #f0f2f5;
+            border-radius: 15px;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mtbank-logo {
+            font-size: 1rem;
+            color: #0047BB;
+            font-weight: 600;
+            padding-left: 10px;
+            border-left: 1px solid #ddd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            background: var(--gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card-image {
+            width: 400px;
+            height: 250px;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            transition: transform 0.5s ease;
+        }
+ .logo {
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
+.hero-card-image:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+}
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .card-preview-small {
+    width: 300px;
+    height: 180px;
+    border-radius: 12px;
+    margin: 0 auto 1.5rem;
+    padding: 0;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+        .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+        .card-option:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* Удалите старые стили для карт */
+        .soft-spirit, .dark-spirit, .scrypto {
+            display: none;
+         }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .card-preview {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            width: 400px;
+            height: 250px;
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+
+        /* Card Designs */
+        .soft-spirit {
+            background: linear-gradient(135deg, #e8e8e8, #f0f0f0);
+            color: #333;
+            border: 1px solid #d0d0d0;
+        }
+ .logo {
+    text-decoration: none !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.2s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+        .soft-spirit .card-chip {
+            background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+        }
+
+        .dark-spirit {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            color: white;
+            border: 1px solid #333;
+        }
+
+        .dark-spirit .card-chip {
+            background: linear-gradient(135deg, gold, #FFD700);
+        }
+
+        .scrypto {
+            background: linear-gradient(135deg, #121212, #2a2a2a);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+
+        .scrypto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 128, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 128, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 128, 0.1) 0%, transparent 50%);
+        }
+
+        .scrypto .card-chip {
+            background: linear-gradient(135deg, #00ff80, #00cc66);
+        }
+
+        .scrypto .card-logo {
+            position: relative;
+            z-index: 2;
+        }
+
+        .crypto-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 25% 25%, #00ff80 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, #00ff80 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        .card-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-mtbank {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #0047BB;
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        /* Cards Selection Section */
+        .cards-selection {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-option {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            text-align: center;
+            cursor: pointer;
+        }
+        .crypto-icon {
+            display: inline-block;
+            width: 24px;
+            text-align: center;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .features-list ul li {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .features-list ul li:last-child {
+            border-bottom: none;
+        }
+        .card-option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-preview-small {
+            width: 300px;
+            height: 180px;
+            border-radius: 12px;
+            margin: 0 auto 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .features-list {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Features */
+        .features {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Cashback Section */
+        .cashback {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .cashback-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cashback-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cashback-percent {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* App Preview */
+        .app-preview {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.phone-frame {
+    background: #1a1a2e;
+    border-radius: 40px;
+    padding: 15px;
+    box-shadow: 
+        0 25px 50px rgba(0,0,0,0.3),
+        0 0 0 1px rgba(255,255,255,0.1);
+    transform: rotate(-5deg);
+    border: 8px solid #2d2d2d;
+    position: relative;
+}
+
+.phone-frame::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    border-radius: 44px;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+.phone-screen {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+    border-radius: 30px;
+    padding: 20px;
+    height: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.phone-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* App Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 0.8rem;
+    color: #9aa4b2;
+}
+
+/* User Welcome */
+.user-welcome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.welcome-text .greeting {
+    font-size: 0.8rem;
+    color: #9aa4b2;
+    margin-bottom: 2px;
+}
+
+.welcome-text .user-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.notification-bell {
+    margin-left: auto;
+    font-size: 1.3rem;
+    opacity: 0.8;
+}
+
+/* Main Balance */
+.main-balance-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.balance-label {
+    font-size: 0.9rem;
+    color: #9aa4b2;
+    margin-bottom: 5px;
+}
+
+.balance-amount {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00D4FF, #7B42F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+.balance-change {
+    font-size: 0.8rem;
+    color: #00ff88;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.action-item {
+    text-align: center;
+    padding: 15px 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.action-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.action-icon {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.action-item span {
+    font-size: 0.75rem;
+    color: #9aa4b2;
+}
+
+/* Financial Overview */
+.financial-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.finance-card {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.finance-icon {
+    font-size: 1.3rem;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.finance-info {
+    flex: 1;
+}
+
+.finance-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.cashback-card .finance-amount {
+    color: #00D4FF;
+}
+
+.savings-card .finance-amount {
+    color: #7B42F6;
+}
+
+.finance-label {
+    font-size: 0.7rem;
+    color: #9aa4b2;
+}
+
+/* Progress Circle */
+.progress-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: conic-gradient(#00D4FF calc(var(--progress) * 1%), rgba(255,255,255,0.1) 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.progress-circle::before {
+    content: '';
+    width: 30px;
+    height: 30px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: absolute;
+}
+
+/* Goals Section */
+.goals-section {
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.see-all {
+    font-size: 0.8rem;
+    color: #00D4FF;
+    cursor: pointer;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(123,66,246,0.2);
+    border-radius: 15px;
+    border: 1px solid rgba(123,66,246,0.3);
+}
+
+.goal-icon {
+    font-size: 1.3rem;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.goal-info {
+    flex: 1;
+}
+
+.goal-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00D4FF, #7B42F6);
+    border-radius: 3px;
+}
+
+.goal-stats {
+    font-size: 0.7rem;
+    color: #9aa4b2;
+}
+
+/* Transactions */
+.transaction-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+}
+
+.transaction-item:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.transaction-item.highlighted {
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+}
+
+.transaction-icon {
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-food { background: rgba(255,107,107,0.2); }
+.category-education { background: rgba(77,171,247,0.2); }
+.category-transport { background: rgba(106,176,76,0.2); }
+
+.transaction-details {
+    flex: 1;
+}
+
+.transaction-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.transaction-category {
+    font-size: 0.7rem;
+    color: #9aa4b2;
+}
+
+.transaction-amount {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.cashback-earned {
+    color: #00ff88;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cashback-badge {
+    font-size: 0.6rem;
+    background: rgba(0,255,136,0.2);
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: auto;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-item {
+    text-align: center;
+    padding: 8px 5px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-item.active {
+    background: rgba(123,66,246,0.3);
+}
+
+.nav-icon {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.nav-item span {
+    font-size: 0.7rem;
+    color: #9aa4b2;
+}
+
+.nav-item.active span {
+    color: white;
+}
+
+/* App Features */
+.app-features h3 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    text-transform: lowercase;
+    font-weight: 800;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.feature-item:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(10px);
+    border-color: rgba(255,255,255,0.3);
+}
+
+.feature-icon {
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #00D4FF, #7B42F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    flex-shrink: 0;
+}
+
+.feature-content h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-transform: lowercase;
+    font-weight: 600;
+}
+
+.feature-content p {
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .phone-frame {
+        transform: none;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    
+    .app-features h3 {
+        text-align: center;
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-preview {
+        padding: 4rem 1rem;
+    }
+    
+    .phone-screen {
+        height: 600px;
+        padding: 15px;
+    }
+    
+    .financial-overview {
+        grid-template-columns: 1fr;
+    }
+}
+        /* Friends Section */
+        .friends {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .friends-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .friends-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .friend-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .friend-info {
+            flex: 1;
+        }
+
+        .friend-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .friend-nickname {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .add-friend {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Card Customization Section */
+        .card-customization {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .customization-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .customization-preview {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .customization-controls {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .custom-card {
+    width: 360px;
+    height: 210px;
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(8,10,20,0.6), inset 0 -6px 20px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #1a1a2e; /* Темный фон вместо градиента */
+    transition: transform .25s ease;
+    margin-bottom: 2rem;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.1); /* Добавить границу для лучшего вида */
+}
+
+.custom-card-chip {
+    width: 56px;
+    height: 40px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.custom-card-name {
+    font-weight: 700;
+    letter-spacing: .6px;
+    color: white;
+}
+
+.custom-card-number {
+    font-family: monospace;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.custom-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: .95;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+}
+
+.custom-card-nickname {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 5px;
+}
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .control-group input[type="text"],
+        .control-group input[type="number"],
+        .control-group select {
+            width: 100%;
+            background: #f5f7fa;
+            color: var(--dark);
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+            outline: none;
+            font-size: 14px;
+        }
+
+        .color-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .color-controls input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .toggle-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle {
+            width: 48px;
+            height: 26px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 999px;
+            position: relative;
+            padding: 3px;
+            cursor: pointer;
+        }
+
+        .toggle .knob {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transform: translateX(0);
+            transition: transform .18s ease;
+        }
+
+        .toggle.on {
+            background: var(--gradient);
+        }
+
+        .toggle.on .knob {
+            transform: translateX(22px);
+        }
+
+        .customization-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+
+        .customization-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.1);
+            color: var(--dark);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        .card-option {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 650px;
+        }
+
+        .features-list {
+            flex: 1;
+            margin-top: 1.5rem;
+            padding: 0 1rem;
+            min-height: 280px;
+        }
+
+        .button-container {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-card-image {
+    width: 400px;
+    height: 250px;
+    border-radius: 15px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease;
+}
+.hero-card-image:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+}
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-preview-small {
+                width: 250px;
+                height: 150px;
+            }
+            
+            .customization-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .custom-card {
+                width: 100%;
+                max-width: 360px;
+            }
+
+            .friends-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-chat {
+                width: 300px;
+                height: 400px;
+                right: 10px;
+            }
+.card-preview-small,
+.card-preview-small .temp-card,
+.card-preview-small .soft-spirit,
+.card-preview-small .dark-spirit,
+.card-preview-small .scrypto {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Обеспечиваем что карты имеют свои градиенты */
+.soft-spirit-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; }
+.dark-spirit-card { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%) !important; }
+.scrypto-card { background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%) !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <button class="ai-toggle" id="aiToggle">🤖</button>
+        <div class="ai-chat" id="aiChat">
+            <div class="ai-header">
+                <div class="ai-toggle" style="width: 40px; height: 40px; font-size: 1rem;">🤖</div>
+                <div>
+                    <h3 style="margin: 0; font-size: 1rem;">Spirit AI Assistant</h3>
+                    <p style="margin: 0; font-size: 0.8rem; opacity: 0.8;">Готов помочь с финансами</p>
+                </div>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="message ai">
+                    Привет! Я ваш AI-помощник от Spirit Card. Чем могу помочь? 🚀
+                </div>
+                <div class="message ai">
+                    Я могу помочь с:<br>
+                    • Анализом ваших трат<br>
+                    • Финансовыми советами<br>
+                    • Настройкой карты<br>
+                    • Кешбэком и инвестициями<br>
+                    • Ответами на вопросы
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <div class="ai-input">
+                <input type="text" id="aiInput" placeholder="Задайте вопрос...">
+                <button id="aiSend">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+     <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#top" class="logo" id="homeLogo">
+    Spirit
+    <div class="mtbank-logo">МТБанк</div>
+</a>
+        <div class="nav-links">
+            <div class="nav-links">
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#cards">Карты</a>
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#features">Возможности</a>
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#cashback">Кешбэк</a>
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#app">Приложение</a>
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#friends">Друзья</a>
+    <a href="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA.html#customization">Настройка</a>
+</div>
+        </div>
+        <button class="cta-button" id="getCardBtn">Получить карту</button>
+    </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Твой рост<br>начинается здесь</h1>
+                <p>Первая зарплатная карта, которая инвестирует в твое будущее. Высокий кешбэк за развитие, умные накопления и сообщество единомышленников.</p>
+                <button class="cta-button" id="startGrowingBtn">Начать расти</button>
+            </div>
+            <div class="card-preview">
+               <img src="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA_files/soft-spirit-card.png" alt="Spirit Card" class="hero-card-image floating">
+                </div>
+            </div>
+    </section>
+
+    <!-- Cards Selection Section -->
+    <!-- Cards Selection Section -->
+<section class="cards-selection" id="cards">
+    <h2 class="section-title">Выберите свою карту Spirit</h2>
+    <div class="cards-container">
+        <!-- Soft Spirit Card -->
+        <div class="card-option" data-card-type="soft-spirit" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+            <div class="card-preview-small">
+                <img src="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA_files/soft-spirit-card.png" alt="Soft Spirit Card" class="card-image">
+            </div>
+            <h3>Soft Spirit</h3>
+            <p>Базовый пакет с умными функциями для повседневного использования</p>
+            <div class="features-list">
+                <ul>
+                    <li>🎨 Изменение дизайна карты</li>
+                    <li>👤 Персональный никнейм</li>
+                    <li>💰 Умный кэшбек до 5%</li>
+                    <li>🤖 AI-финансовый ассистент</li>
+                    <li>📊 Установление лимитов на покупки</li>
+                    <li>👥 Займ у друга в один клик</li>
+                </ul>
+            </div>
+            <button class="cta-button" style="margin-top: 1rem;">Выбрать</button>
+        </div>
+
+        <!-- Dark Spirit Card -->
+        <div class="card-option" data-card-type="dark-spirit" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+            <div class="card-preview-small">
+                <img src="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA_files/dark-spirit-card.png" alt="Dark Spirit Card" class="card-image">
+            </div>
+            <h3>Dark Spirit</h3>
+            <p>Премиум пакет для тех, кто хочет больше возможностей</p>
+            <div class="features-list">
+                <ul>
+                    <li>✅ Все функции Soft Spirit</li>
+                    <li>💳 Льготная кредитная линия</li>
+                    <li>💸 SplitPay+ (разделение счёта)</li>
+                    <li>📱 Smart Subscriptions (управление подписками)</li>
+                    <li>📍 GPS-трекер</li>
+                </ul>
+            </div>
+            <button class="cta-button" style="margin-top: 1rem;">Выбрать</button>
+        </div>
+
+        <!-- sCrypto Card -->
+        <div class="card-option" data-card-type="scrypto" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+            <div class="card-preview-small">
+                <img src="file:///C:/Users/User/Desktop/bankspirit/Spirit%20Card%20-%20%D0%97%D0%B0%D1%80%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B0%D1%80%D1%82%D0%B0%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20_%20%D0%9C%D0%A2%D0%91%D0%B0%D0%BD%D0%BA_files/scrypto-card.png" alt="sCrypto Card" class="card-image">
+            </div>
+            <h3>sCrypto</h3>
+            <p>Для поклонников криптовалют и современных технологий</p>
+            <div class="features-list">
+                <ul>
+                    <li>🪙 Автоперевод в криптовалюту</li>
+                    <li>💱 Оплата криптовалютой (конвертация в BYN)</li>
+                    <li>📈 Отслеживание цен на криптовалюту</li>
+                    <li>🛡️ Crypto Staking (заморозка с процентами)</li>
+                </ul>
+            </div>
+            <button class="cta-button" style="margin-top: 1rem;">Выбрать</button>
+        </div>
+    </div>
+</section> 
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Что делает Spirit особенной</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">🚀</div>
+                <h3>Умный кешбэк</h3>
+                <p>До 5% за образование, спорт и развитие. Ваши привычки приносят доход.</p>
+            </div>
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">📈</div>
+                <h3>Авто-инвестиции</h3>
+                <p>Сдача от покупок автоматически инвестируется в ETF. Растите вместе с рынком.</p>
+            </div>
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">🎯</div>
+                <h3>Цели с геймификацией</h3>
+                <p>Визуализируйте свои финансовые цели и достигайте их с помощью игровых механик.</p>
+            </div>
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">🌱</div>
+                <h3>Эко-трекер</h3>
+                <p>Следите за углеродным следом и сажайте деревья за ваш кешбэк.</p>
+            </div>
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">👥</div>
+                <h3>Spirit Community</h3>
+                <p>Закрытое сообщество для нетворкинга, менторства и карьерного роста.</p>
+            </div>
+            <div class="feature-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="feature-icon">🎓</div>
+                <h3>Карьерный акселератор</h3>
+                <p>Доступ к стажировкам, курсам и карьерным консультациям.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cashback Section -->
+    <section class="cashback" id="cashback">
+        <h2 class="section-title">Зарабатывайте на своем развитии</h2>
+        <div class="cashback-grid">
+            <div class="cashback-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="cashback-percent">5%</div>
+                <h3>Образование</h3>
+                <p>Курсы, книги, онлайн-платформы</p>
+            </div>
+            <div class="cashback-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="cashback-percent">3%</div>
+                <h3>Здоровье</h3>
+                <p>Спортзалы, ЗОЖ, медицина</p>
+            </div>
+            <div class="cashback-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="cashback-percent">3%</div>
+                <h3>Транспорт</h3>
+                <p>Такси, каршеринг, общественный транспорт</p>
+            </div>
+            <div class="cashback-category" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+                <div class="cashback-percent">3%</div>
+                <h3>Технологии</h3>
+                <p>Гаджеты, подписки, IT-услуги</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview -->
+    <section class="app-preview" id="app">
+    <h2 class="section-title">Умное приложение spirit</h2>
+    <div class="app-container">
+        <div class="app-mockup">
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <!-- App Header -->
+                    <div class="app-header">
+                        <div class="header-left">
+                            <div class="current-time">14:30</div>
+                        </div>
+                        <div class="header-right">
+                            <div class="battery-indicator">84%</div>
+                        </div>
+                    </div>
+
+                    <!-- User Welcome -->
+                    <div class="user-welcome">
+                        <div class="user-avatar">ВВ</div>
+                        <div class="welcome-text">
+                            <div class="greeting">Добро пожаловать,</div>
+                            <div class="user-name">Владислав!</div>
+                        </div>
+                        <div class="notification-bell">🔔</div>
+                    </div>
+
+                    <!-- Main Balance -->
+                    <div class="main-balance-card">
+                        <div class="balance-label">Общий баланс</div>
+                        <div class="balance-amount">Br 2 847</div>
+                        <div class="balance-change">+ Br 427 за месяц</div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <div class="action-item">
+                            <div class="action-icon">💳</div>
+                            <span>Карта</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">📤</div>
+                            <span>Перевод</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">📊</div>
+                            <span>Анализ</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-icon">⚡</div>
+                            <span>Ещё</span>
+                        </div>
+                    </div>
+
+                    <!-- Financial Overview -->
+                    <div class="financial-overview">
+                        <div class="finance-card cashback-card">
+                            <div class="finance-icon">💎</div>
+                            <div class="finance-info">
+                                <div class="finance-amount">+ Br 127</div>
+                                <div class="finance-label">Кешбэк</div>
+                            </div>
+                            <div class="finance-progress">
+                                <div class="progress-circle" style="--progress: 65%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="finance-card savings-card">
+                            <div class="finance-icon">💰</div>
+                            <div class="finance-info">
+                                <div class="finance-amount">Br 15 240</div>
+                                <div class="finance-label">Накопления</div>
+                            </div>
+                            <div class="growth-indicator">📈 +12%</div>
+                        </div>
+                    </div>
+
+                    <!-- Active Goals -->
+                    <div class="goals-section">
+                        <div class="section-header">
+                            <h4>Мои цели</h4>
+                            <span class="see-all">Все</span>
+                        </div>
+                        <div class="goal-item active">
+                            <div class="goal-icon">💻</div>
+                            <div class="goal-info">
+                                <div class="goal-name">Новый MacBook</div>
+                                <div class="goal-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 63%"></div>
+                                    </div>
+                                    <div class="goal-stats">Br 2 400 / Br 3 800 • 63%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="transactions-section">
+                        <div class="section-header">
+                            <h4>Последние операции</h4>
+                            <span class="see-all">Все</span>
+                        </div>
+                        <div class="transaction-list">
+                            <div class="transaction-item">
+                                <div class="transaction-icon category-food">🛒</div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Гипермаркет Green</div>
+                                    <div class="transaction-category">Продукты • Сегодня</div>
+                                </div>
+                                <div class="transaction-amount">- Br 84.50</div>
+                            </div>
+                            
+                            <div class="transaction-item highlighted">
+                                <div class="transaction-icon category-education">📚</div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Онлайн курсы</div>
+                                    <div class="transaction-category">Образование • Вчера</div>
+                                </div>
+                                <div class="transaction-amount cashback-earned">
+                                    - Br 120.00 
+                                    <span class="cashback-badge">+5%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="transaction-item">
+                                <div class="transaction-icon category-transport">🚕</div>
+                                <div class="transaction-details">
+                                    <div class="transaction-name">Такси</div>
+                                    <div class="transaction-category">Транспорт • Вчера</div>
+                                </div>
+                                <div class="transaction-amount">- Br 15.30</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation -->
+                    <div class="bottom-nav">
+                        <div class="nav-item active">
+                            <div class="nav-icon">🏠</div>
+                            <span>Главная</span>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">📈</div>
+                            <span>Статистика</span>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">🎯</div>
+                            <span>Цели</span>
+                        </div>
+                        <div class="nav-item">
+                            <div class="nav-icon">👤</div>
+                            <span>Профиль</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="app-features">
+            <h3>Инновационные возможности</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-content">
+                        <h4>AI-финансовый помощник</h4>
+                        <p>Анализирует ваши траты и дает персонализированные рекомендации в реальном времени</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <div class="feature-content">
+                        <h4>Геймификация накоплений</h4>
+                        <p>Достигайте целей, получайте достижения и награды за финансовую дисциплину</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-content">
+                        <h4>Умные инвестиции</h4>
+                        <p>Автоматическое инвестирование сдачи от покупок от Br 1 в проверенные ETF</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-content">
+                        <h4>Социальные финансы</h4>
+                        <p>Совместные цели, мгновенные переводы по нику и общие счета с друзьями</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-content">
+                        <h4>Эко-трекер</h4>
+                        <p>Следите за экоследом и сажайте деревья за кешбэк в партнерских экопроектах</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Friends Section -->
+    <section class="friends" id="friends">
+        <h2 class="section-title">Друзья Spirit</h2>
+        <div class="friends-container">
+            <div class="friends-list">
+                <h3 style="margin-bottom: 1.5rem;">Ваши друзья</h3>
+                <div class="friend-item">
+                    <div class="friend-avatar">АК</div>
+                    <div class="friend-info">
+                        <div class="friend-name">Алексей Ковалев</div>
+                        <div class="friend-nickname">@alex_kov</div>
+                    </div>
+                    <button class="cta-button" style="padding: 5px 10px; font-size: 0.8rem;">Перевести</button>
+                </div>
+                <div class="friend-item">
+                    <div class="friend-avatar">МП</div>
+                    <div class="friend-info">
+                        <div class="friend-name">Мария Петрова</div>
+                        <div class="friend-nickname">@maria_p</div>
+                    </div>
+                    <button class="cta-button" style="padding: 5px 10px; font-size: 0.8rem;">Перевести</button>
+                </div>
+                <div class="friend-item">
+                    <div class="friend-avatar">ДС</div>
+                    <div class="friend-info">
+                        <div class="friend-name">Дмитрий Смирнов</div>
+                        <div class="friend-nickname">@dima_s</div>
+                    </div>
+                    <button class="cta-button" style="padding: 5px 10px; font-size: 0.8rem;">Перевести</button>
+                </div>
+            </div>
+            <div class="add-friend">
+                <h3 style="margin-bottom: 1.5rem;">Добавить друга</h3>
+                <div class="control-group">
+                    <label>Никнейм друга</label>
+                    <input type="text" placeholder="Введите никнейм (например, @username)" id="friendNickname">
+                </div>
+                <div class="control-group">
+                    <label>Имя друга (необязательно)</label>
+                    <input type="text" placeholder="Введите имя" id="friendName">
+                </div>
+                <button class="cta-button" style="width: 100%; margin-top: 1rem;" id="addFriendBtn">Добавить друга</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Customization Section -->
+    <section class="card-customization" id="customization">
+        <h2 class="section-title">Настройка карты</h2>
+        <div class="customization-container">
+            <div class="customization-preview">
+                <div id="customCard" class="custom-card" style="background: linear-gradient(135deg, rgb(79, 70, 229), rgb(11, 132, 255));">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div class="custom-card-chip"></div>
+                            <div style="text-align:right; font-size:13px; opacity:.9">VIRTUAL</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="custom-card-number" id="preview-number">**** **** **** 4289</div>
+                        <div class="custom-card-meta" style="margin-top:10px">
+                            <div>
+                                <div class="custom-card-name" id="preview-name">ULADZISLAU V.</div>
+                                <div class="custom-card-nickname" id="preview-nickname">@spirit_user</div>
+                                <div style="font-size: 12px; opacity: 0.8;">VALID THRU <span id="preview-date">12/28</span></div>
+                            </div>
+                            <div id="status-badge" style="font-size: 12px;">✅ Активна</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="color-controls">
+                    <label style="margin-right: 10px;">Цвет карты:</label>
+                    <input type="color" id="colorPicker" value="#4f46e5">
+                    <button id="randomDesign" class="cta-button" style="padding: 8px 12px;">🎲 Случайный дизайн</button>
+                </div>
+            </div>
+            <div class="customization-controls">
+                <div class="control-group">
+                    <label>Имя на карте</label>
+                    <input id="nameInput" type="text" placeholder="Укажите имя (например Uladzislau V.)" maxlength="22">
+                </div>
+                
+                <div class="control-group">
+                    <label>Никнейм</label>
+                    <input id="nicknameInput" type="text" placeholder="@username" maxlength="15">
+                </div>
+                
+                <div class="control-group">
+                    <label>Фоновое изображение (URL)</label>
+                    <input id="bgUrl" type="text" placeholder="https://... (можно оставить пустым)">
+                </div>
+                
+                <div class="control-group">
+                    <label>Безопасность и лимиты</label>
+                    <div class="toggle-controls">
+                        <div class="toggle-item">
+                            <span>Статус карты</span>
+                            <div id="lockToggle" class="toggle" title="Заблокировать/разблокировать карту">
+                                <div class="knob"></div>
+                            </div>
+                        </div>
+                        <div class="toggle-item">
+                            <span>Онлайн-платежи</span>
+                            <div id="onlineToggle" class="toggle on">
+                                <div class="knob"></div>
+                            </div>
+                        </div>
+                        <div class="toggle-item">
+                            <span>Контактless (NFC)</span>
+                            <div id="nfcToggle" class="toggle on">
+                                <div class="knob"></div>
+                            </div>
+                        </div>
+                        <div class="toggle-item">
+                            <span>Снятие наличных</span>
+                            <div id="atmToggle" class="toggle">
+                                <div class="knob"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1">
+                            <label>Дневной лимит (BYN)</label>
+                            <input id="dailyLimit" type="number" min="0" value="100">
+                        </div>
+                        <div style="flex:1">
+                            <label>Лимит на транзакцию (BYN)</label>
+                            <input id="txLimit" type="number" min="0" value="50">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="customization-actions">
+                    <button id="saveBtn" class="save-btn">💾 Сохранить настройки</button>
+                    <button id="resetBtn" class="reset-btn">♻ Сброс</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2>Готовы расти вместе с нами?</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.25rem;">Присоединяйтесь к тысячам тех, кто уже меняет свою финансовую жизнь</p>
+        <button class="cta-button" style="background: white; color: var(--primary);" id="finalCtaBtn">Получить карту за 5 минут</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Spirit Card</h3>
+                <p>Зарплатная карта нового поколения от МТБанка. Инвестируйте в свое развитие.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>+375 29 123-45-67</p>
+                <p>support@spirit-card.by</p>
+            </div>
+            <div class="footer-section">
+                <h3>Документы</h3>
+                <p>Тарифы</p>
+                <p>Пользовательское соглашение</p>
+                <p>Политика конфиденциальности</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 МТБанк. Все права защищены.</p>
+        </div>
+    </footer>
+
+ <script>
+    // AI Assistant functionality - ИСПРАВЛЕННЫЙ КОД
+    const aiToggle = document.getElementById('aiToggle');
+    const aiChat = document.getElementById('aiChat');
+    const aiMessages = document.getElementById('aiMessages');
+    const aiInput = document.getElementById('aiInput');
+    const aiSend = document.getElementById('aiSend');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    // DeepSeek API конфигурация - ЗАМЕНИТЕ НА ВАШ КЛЮЧ
+    const DEEPSEEK_API_KEY = 'sk-your-actual-api-key-here';
+
+    // AI Assistant functionality - ИСПРАВЛЕННЫЙ КОД
+document.addEventListener('DOMContentLoaded', function() {
+    // Получаем элементы после загрузки DOM
+    const aiToggle = document.getElementById('aiToggle');
+    const aiChat = document.getElementById('aiChat');
+    const aiMessages = document.getElementById('aiMessages');
+    const aiInput = document.getElementById('aiInput');
+    const aiSend = document.getElementById('aiSend');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    // Проверяем что все элементы найдены
+    if (!aiToggle || !aiChat || !aiMessages || !aiInput || !aiSend || !typingIndicator) {
+        console.error('Не все элементы AI ассистента найдены!');
+        return;
+    }
+
+    console.log('AI Assistant initialized successfully');
+
+    // Локальный AI
+    const localAIResponses = {
+        'привет': 'Привет! Я ваш финансовый помощник Spirit Card. Рад помочь вам с вопросами о картах, кешбэке и инвестициях! 😊',
+        'здравствуй': 'Здравствуйте! Чем могу помочь? У нас есть отличные предложения по картам с кешбэком до 7%!',
+        'кешбэк': 'Spirit Card предлагает умный кешбэк: 7% - образование, 5% - здоровье и транспорт, 3% - технологии. Ваши привычки приносят доход!',
+        'карта': 'У нас три типа карт: Soft Spirit (базовая), Dark Spirit (премиум), sCrypto (для крипто-энтузиастов). Каждая имеет уникальные функции!',
+        'инвестиции': 'Авто-инвестиции: сдача от покупок автоматически вкладывается в ETF. Начните с 100 рублей и растите вместе с рынком!',
+        'перевод': 'Мгновенные переводы друзьям по никнейму без комиссии. Просто введите @никнейм и сумму!',
+        'настройка': 'Настройте дизайн карты, лимиты и функции в разделе "Настройка карты". Персонализируйте под себя!',
+        'помощь': 'Я могу помочь с: кешбэком, инвестициями, переводами, настройкой карты, выбором карты, финансовыми советами.',
+        'тариф': 'Все карты Spirit имеют бесплатное обслуживание при выполнении условий (зарплатный проект или оборот от 500 BYN в месяц).'
+    };
+
+    // Toggle chat
+    aiToggle.addEventListener('click', () => {
+        console.log('Toggle clicked');
+        aiChat.classList.toggle('active');
+        if (aiChat.classList.contains('active')) {
+            aiInput.focus();
+        }
+    });
+
+    function addMessage(text, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        messageDiv.textContent = text;
+        aiMessages.appendChild(messageDiv);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+        console.log('Message added:', text.substring(0, 20) + '...');
+    }
+
+    function showTyping() {
+        typingIndicator.style.display = 'flex';
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function hideTyping() {
+        typingIndicator.style.display = 'none';
+    }
+
+    function getAIResponse(message) {
+        return new Promise((resolve) => {
+            setTimeout(() => {
+                const lowerMessage = message.toLowerCase();
+                
+                // Поиск совпадения
+                for (const [key, response] of Object.entries(localAIResponses)) {
+                    if (lowerMessage.includes(key)) {
+                        resolve(response);
+                        return;
+                    }
+                }
+                
+                // Стандартный ответ
+                const defaultResponses = [
+                    "Отличный вопрос! Я специализируюсь на финансовых продуктах Spirit Card. Могу рассказать о кешбэке, картах или инвестициях?",
+                    "Интересный вопрос! Для точной информации рекомендую обратиться в поддержку по телефону +375 29 123-45-67.",
+                    "Пока я учусь отвечать на сложные вопросы. Но с радостью помогу с выбором карты, кешбэком или настройками!"
+                ];
+                
+                const randomResponse = defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+                resolve(randomResponse);
+            }, 800);
+        });
+    }
+
+    // Обработчик кнопки отправки
+    aiSend.addEventListener('click', async () => {
+        console.log('Send button clicked');
+        const message = aiInput.value.trim();
+        
+        if (message) {
+            console.log('Sending message:', message);
+            addMessage(message, true);
+            aiInput.value = '';
+            
+            showTyping();
+            
+            try {
+                const response = await getAIResponse(message);
+                hideTyping();
+                addMessage(response);
+            } catch (error) {
+                console.error('Error:', error);
+                hideTyping();
+                addMessage("Произошла ошибка. Попробуйте еще раз.");
+            }
+        } else {
+            console.log('Empty message');
+        }
+    });
+
+    // Обработчик Enter в поле ввода
+    aiInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            console.log('Enter pressed');
+            aiSend.click();
+        }
+    });
+
+    // Фокус на поле ввода при открытии чата
+    aiChat.addEventListener('click', () => {
+        aiInput.focus();
+    });
+
+    console.log('AI Assistant ready');
+});
+
+    // Остальной существующий код...
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements
+    document.querySelectorAll('.feature-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s, transform 0.5s';
+        observer.observe(card);
+    });
+
+    document.querySelectorAll('.cashback-category').forEach(category => {
+        category.style.opacity = '0';
+        category.style.transform = 'translateY(20px)';
+        category.style.transition = 'opacity 0.5s, transform 0.5s';
+        observer.observe(category);
+    });
+
+    document.querySelectorAll('.card-option').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s, transform 0.5s';
+        observer.observe(card);
+    });
+
+    // Card selection handler
+    document.querySelectorAll('.card-option .cta-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const cardType = this.closest('.card-option').getAttribute('data-card-type');
+            
+            const mainCard = document.querySelector('.hero .card-3d');
+            if (mainCard) {
+                mainCard.className = 'card-3d floating ' + cardType;
+                
+                if (cardType === 'scrypto') {
+                    if (!mainCard.querySelector('.crypto-pattern')) {
+                        const cryptoPattern = document.createElement('div');
+                        cryptoPattern.className = 'crypto-pattern';
+                        mainCard.appendChild(cryptoPattern);
+                    }
+                } else {
+                    const existingPattern = mainCard.querySelector('.crypto-pattern');
+                    if (existingPattern) {
+                        existingPattern.remove();
+                    }
+                }
+            }
+            
+            document.querySelector('#features').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Button handlers
+    document.getElementById('getCardBtn').addEventListener('click', function() {
+        document.querySelector('#cards').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+
+    document.getElementById('startGrowingBtn').addEventListener('click', function() {
+        document.querySelector('#features').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+
+    document.getElementById('finalCtaBtn').addEventListener('click', function() {
+        alert('Спасибо за интерес к карте Spirit! В ближайшее время с вами свяжется наш менеджер для оформления заявки.');
+    });
+
+    // Card customization functionality
+    (function(){
+        const $ = id => document.getElementById(id);
+        const rand = (min,max)=> Math.floor(Math.random()*(max-min+1))+min;
+
+        let state = {
+            name: 'ULADZISLAU V.',
+            nickname: '@spirit_user',
+            color: '#4f46e5',
+            bgUrl: '',
+            number: '**** **** **** 4289',
+            valid: '12/28',
+            locked: false,
+            dailyLimit: 100,
+            txLimit: 50,
+            online: true,
+            nfc: true,
+            atm: false,
+            geo: false
+        };
+
+        const cardEl = $('customCard');
+        const previewName = $('preview-name');
+        const previewNickname = $('preview-nickname');
+        const previewNumber = $('preview-number');
+        const previewDate = $('preview-date');
+        const statusBadge = $('status-badge');
+        const colorPicker = $('colorPicker');
+        const nameInput = $('nameInput');
+        const nicknameInput = $('nicknameInput');
+        const bgUrl = $('bgUrl');
+        const lockToggle = $('lockToggle');
+        const dailyLimit = $('dailyLimit');
+        const txLimit = $('txLimit');
+        const onlineToggle = $('onlineToggle');
+        const nfcToggle = $('nfcToggle');
+        const atmToggle = $('atmToggle');
+        const saveBtn = $('saveBtn');
+        const resetBtn = $('resetBtn');
+        const randomDesign = $('randomDesign');
+
+        function renderCard(){
+            cardEl.style.background = state.bgUrl
+                ? `linear-gradient(135deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06)), url(${state.bgUrl}) center/cover, ${state.color}`
+                : `linear-gradient(135deg, ${state.color}, #0b84ff)`;
+            previewName.textContent = state.name || 'НОВЫЙ ПОЛЬЗОВАТЕЛЬ';
+            previewNickname.textContent = state.nickname || '';
+            previewNumber.textContent = state.number;
+            previewDate.textContent = state.valid;
+            statusBadge.textContent = state.locked ? '🔒 Заблокирована' : '✅ Активна';
+
+            setToggleVisual(lockToggle, state.locked);
+            setToggleVisual(onlineToggle, state.online);
+            setToggleVisual(nfcToggle, state.nfc);
+            setToggleVisual(atmToggle, state.atm);
+
+            colorPicker.value = state.color;
+            nameInput.value = state.name;
+            nicknameInput.value = state.nickname;
+            bgUrl.value = state.bgUrl;
+            dailyLimit.value = state.dailyLimit;
+            txLimit.value = state.txLimit;
+        }
+
+        function setToggleVisual(el, on){
+            if(on) el.classList.add('on'); else el.classList.remove('on');
+        }
+
+        colorPicker.addEventListener('input', (e)=> { state.color = e.target.value; renderCard(); });
+        nameInput.addEventListener('input', (e)=> { state.name = e.target.value.toUpperCase(); renderCard(); });
+        nicknameInput.addEventListener('input', (e)=> { 
+            let value = e.target.value;
+            if (!value.startsWith('@')) {
+                value = '@' + value;
+                nicknameInput.value = value;
+            }
+            state.nickname = value; 
+            renderCard(); 
+        });
+        bgUrl.addEventListener('change', (e)=> { state.bgUrl = e.target.value.trim(); renderCard(); });
+
+        lockToggle.addEventListener('click', ()=> { state.locked = !state.locked; showToast(state.locked ? 'Карта заблокирована' : 'Карта разблокирована'); renderCard(); });
+        onlineToggle.addEventListener('click', ()=> { state.online = !state.online; renderCard(); });
+        nfcToggle.addEventListener('click', ()=> { state.nfc = !state.nfc; renderCard(); });
+        atmToggle.addEventListener('click', ()=> { state.atm = !state.atm; renderCard(); });
+
+        dailyLimit.addEventListener('input', (e)=> { state.dailyLimit = Number(e.target.value || 0); });
+        txLimit.addEventListener('input', (e)=> { state.txLimit = Number(e.target.value || 0); });
+
+        saveBtn.addEventListener('click', ()=>{
+            localStorage.setItem('spirit_card_settings', JSON.stringify(state));
+            showToast('Настройки сохранены локально');
+        });
+
+        resetBtn.addEventListener('click', ()=>{
+            if(confirm('Сбросить настройки к стандартным?')) {
+                localStorage.removeItem('spirit_card_settings');
+                location.reload();
+            }
+        });
+
+        randomDesign.addEventListener('click', ()=>{
+            const colors = ['#06b6d4','#4f46e5','#ef4444','#0ea5a0','#f97316','#7c3aed'];
+            state.color = colors[rand(0,colors.length-1)];
+            state.bgUrl = '';
+            renderCard();
+        });
+
+        document.getElementById('homeLogo').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        function showToast(msg){
+            const t = document.createElement('div');
+            t.style.position='fixed'; t.style.right='18px'; t.style.bottom='80px'; t.style.background='rgba(0,0,0,0.6)';
+            t.style.padding='10px 12px'; t.style.borderRadius='10px'; t.style.color='#dff'; t.style.zIndex=9999;
+            t.style.boxShadow='0 6px 20px rgba(0,0,0,0.6)';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(()=> t.style.opacity = '0.01', 2600);
+            setTimeout(()=> t.remove(), 3000);
+        }
+
+        const saved = localStorage.getItem('spirit_card_settings');
+        if(saved){
+            try{ Object.assign(state, JSON.parse(saved)); } catch(e){}
+        }
+
+        if(!state.number) state.number = '**** **** **** ' + String(rand(1000,9999));
+
+        renderCard();
+    })();
+
+    // Friend system
+    document.getElementById('addFriendBtn').addEventListener('click', function() {
+        const nickname = document.getElementById('friendNickname').value;
+        const name = document.getElementById('friendName').value;
+        
+        if (!nickname) {
+            alert('Пожалуйста, введите никнейм друга');
+            return;
+        }
+        
+        showToast(`Запрос на добавление ${nickname} отправлен!`);
+        document.getElementById('friendNickname').value = '';
+        document.getElementById('friendName').value = '';
+    });
+
+    function showToast(msg){
+        const t = document.createElement('div');
+        t.style.position='fixed'; t.style.right='18px'; t.style.bottom='80px'; t.style.background='rgba(0,0,0,0.6)';
+        t.style.padding='10px 12px'; t.style.borderRadius='10px'; t.style.color='#dff'; t.style.zIndex=9999;
+        t.style.boxShadow='0 6px 20px rgba(0,0,0,0.6)';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(()=> t.style.opacity = '0.01', 2600);
+        setTimeout(()=> t.remove(), 3000);
+    }
+</script>
+</body></html>
